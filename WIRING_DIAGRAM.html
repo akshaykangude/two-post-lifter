@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Post Lifter — ESP32 + Mega Wiring Diagram</title>
+<style>
+:root{--ink:#1d2329;--mut:#5c6670;--line:#d9dee3;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:24px 28px 8px}h1{font-size:24px;margin:0 0 4px;font-weight:600}header p{margin:0;color:var(--mut);font-size:14px}
+.sheet{margin:16px 20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.sheet svg{width:100%;min-width:1100px;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:16px;margin:0 20px 20px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+h3{margin:0 0 10px;font-size:15px;font-weight:600}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px}
+td:first-child{font-family:Consolas,ui-monospace,monospace;white-space:nowrap}
+.notes{margin:0 20px 28px;background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:14px 18px;font-size:13.5px;line-height:1.6}
+.notes h3{margin-bottom:6px}.notes ul{margin:0;padding-left:18px}
+@media print{body{background:#fff}.sheet,section{break-inside:avoid}}
+</style></head><body>
+<header><h1>Two-Post Lifter — wiring diagram (ESP32 + Arduino Mega 2560)</h1>
+<p>FINAL MACHINE PIN MAP (locked 18-11-2026) · Mega = controller · ESP32 = Wi-Fi bridge on the PC hotspot, 192.168.137.50 · 4× Cytron · matches lifter_mega.ino / esp32_bridge.ino defaults</p></header>
+<div class="sheet"><svg viewBox="0 0 1500 1060" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<style>
+.bt{font-weight:600;text-anchor:middle;fill:#1d2329}.st{font-size:11px;text-anchor:middle;fill:#5c6670}
+.pl,.pr{font-size:11px;fill:#1d2329;font-family:Consolas,monospace}.pr{text-anchor:end}
+.grp{font-size:11px;font-weight:700;fill:#00979d}.sw{font-size:11px;fill:#1d2329}
+.nt{font-size:11px;fill:#5c6670}.nr{font-size:11px;fill:#d62828;font-weight:600}.nb{font-size:11px;fill:#222;font-weight:600}
+.nbr{font-size:11px;fill:#8d5524;font-weight:600}.mn{font-size:10px;fill:#5c6670}
+</style><rect width="100%" height="100%" fill="#fff"/>
+<rect x="330" y="120" width="270" height="880" rx="6" fill="#e9f4fb" stroke="#00979d" stroke-width="1.5"/>
+<text x="465.0" y="138" class="bt" font-size="15">ARDUINO MEGA 2560</text>
+<text x="465.0" y="154" class="st">controller: all logic + safety</text>
+<text x="342" y="180" class="grp">INPUTS D38–D53</text>
+<circle cx="330" cy="200" r="3.5" fill="#333"/>
+<text x="338" y="204" class="pl">D51</text>
+<polyline points="22,200 48,200" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="200" r="3" fill="#222"/>
+<rect x="48" y="190" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="204" class="sw">F1 P1-FRONT  FRONT LS (closed)</text>
+<polyline points="280,200 330,200" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="228" r="3.5" fill="#333"/>
+<text x="338" y="232" class="pl">D52</text>
+<polyline points="22,228 48,228" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="228" r="3" fill="#222"/>
+<rect x="48" y="218" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="232" class="sw">F1 P1-FRONT  BACK LS (home)</text>
+<polyline points="280,228 330,228" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="256" r="3.5" fill="#333"/>
+<text x="338" y="260" class="pl">D50</text>
+<polyline points="22,256 48,256" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="256" r="3" fill="#222"/>
+<rect x="48" y="246" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="260" class="sw">F2 P1-REAR  FRONT LS (closed)</text>
+<polyline points="280,256 330,256" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="284" r="3.5" fill="#333"/>
+<text x="338" y="288" class="pl">D53</text>
+<polyline points="22,284 48,284" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="284" r="3" fill="#222"/>
+<rect x="48" y="274" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="288" class="sw">F2 P1-REAR  BACK LS (home)</text>
+<polyline points="280,284 330,284" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="312" r="3.5" fill="#333"/>
+<text x="338" y="316" class="pl">D46</text>
+<polyline points="22,312 48,312" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="312" r="3" fill="#222"/>
+<rect x="48" y="302" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="316" class="sw">F3 P2-FRONT  FRONT LS (closed)</text>
+<polyline points="280,312 330,312" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="340" r="3.5" fill="#333"/>
+<text x="338" y="344" class="pl">D45</text>
+<polyline points="22,340 48,340" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="340" r="3" fill="#222"/>
+<rect x="48" y="330" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="344" class="sw">F3 P2-FRONT  BACK LS (home)</text>
+<polyline points="280,340 330,340" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="368" r="3.5" fill="#333"/>
+<text x="338" y="372" class="pl">D47</text>
+<polyline points="22,368 48,368" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="368" r="3" fill="#222"/>
+<rect x="48" y="358" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="372" class="sw">F4 P2-REAR  FRONT LS (closed)</text>
+<polyline points="280,368 330,368" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="396" r="3.5" fill="#333"/>
+<text x="338" y="400" class="pl">D44</text>
+<polyline points="22,396 48,396" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="396" r="3" fill="#222"/>
+<rect x="48" y="386" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="400" class="sw">F4 P2-REAR  BACK LS (home)</text>
+<polyline points="280,396 330,396" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="424" r="3.5" fill="#333"/>
+<text x="338" y="428" class="pl">D42</text>
+<polyline points="22,424 48,424" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="424" r="3" fill="#222"/>
+<rect x="48" y="414" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="428" class="sw">S1  Lift TOP limit</text>
+<polyline points="280,424 330,424" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="452" r="3.5" fill="#333"/>
+<text x="338" y="456" class="pl">D43</text>
+<polyline points="22,452 48,452" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="22" cy="452" r="3" fill="#222"/>
+<rect x="48" y="442" width="232" height="20" rx="4" fill="#fff" stroke="#1f6feb" stroke-width="1.2"/>
+<text x="56" y="456" class="sw">S2  Lift BOTTOM limit</text>
+<polyline points="280,452 330,452" fill="none" stroke="#1f6feb" stroke-width="2"/>
+<circle cx="330" cy="150" r="3.5" fill="#222"/>
+<text x="338" y="154" class="pl">GND</text>
+<polyline points="330,150 22,150 22,452" fill="none" stroke="#222" stroke-width="2.5"/>
+<text x="26" y="142" class="nb" text-anchor="start">Mega GND → every switch</text>
+<text x="342" y="486" class="nt" text-anchor="start">D38–D41, D48, D49 spare</text>
+<text x="342" y="502" class="nt" text-anchor="start">(master FWD/BACK, E-stop: assign in app)</text>
+<text x="48" y="486" class="nt" text-anchor="start">Via opto board: closed = LOW = pressed (NO).</text>
+<text x="48" y="502" class="nt" text-anchor="start">24 V sensors / long cables: use a 24 V→5 V</text>
+<text x="48" y="518" class="nt" text-anchor="start">opto-input board (PC817) between them.</text>
+<text x="342" y="580" class="grp">LAMP OUTPUTS</text>
+<rect x="40" y="560" width="170" height="135" rx="6" fill="#fff4ec" stroke="#e36414" stroke-width="1.5"/>
+<text x="125.0" y="578" class="bt" font-size="14">3-ch 5 V relay</text>
+<text x="125.0" y="594" class="st">lamp relays</text>
+<circle cx="330" cy="600" r="3.5" fill="#e36414"/>
+<text x="338" y="604" class="pl">D24</text>
+<polyline points="210,600 330,600" fill="none" stroke="#e36414" stroke-width="2.2"/>
+<circle cx="210" cy="600" r="3.5" fill="#e36414"/>
+<text x="202" y="604" class="pr">IN1</text>
+<circle cx="60" cy="730" r="11" fill="#d62828" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="756" class="nb" text-anchor="middle">RED</text>
+<text x="60" y="770" class="mn" text-anchor="middle">stop / fault</text>
+<circle cx="330" cy="635" r="3.5" fill="#e36414"/>
+<text x="338" y="639" class="pl">D25</text>
+<polyline points="210,635 330,635" fill="none" stroke="#e36414" stroke-width="2.2"/>
+<circle cx="210" cy="635" r="3.5" fill="#e36414"/>
+<text x="202" y="639" class="pr">IN2</text>
+<circle cx="122" cy="730" r="11" fill="#2a9d3f" stroke="#333" stroke-width="1.2"/>
+<text x="122" y="756" class="nb" text-anchor="middle">GREEN</text>
+<text x="122" y="770" class="mn" text-anchor="middle">ready</text>
+<circle cx="330" cy="670" r="3.5" fill="#e36414"/>
+<text x="338" y="674" class="pl">D26</text>
+<polyline points="210,670 330,670" fill="none" stroke="#e36414" stroke-width="2.2"/>
+<circle cx="210" cy="670" r="3.5" fill="#e36414"/>
+<text x="202" y="674" class="pr">IN3</text>
+<circle cx="184" cy="730" r="11" fill="#1f6feb" stroke="#333" stroke-width="1.2"/>
+<text x="184" y="756" class="nb" text-anchor="middle">BLUE</text>
+<text x="184" y="770" class="mn" text-anchor="middle">operating</text>
+<text x="40" y="796" class="nt" text-anchor="start">Relay VCC/GND ← Mega 5V/GND</text>
+<text x="40" y="812" class="nt" text-anchor="start">COM ← +24 V, NO → lamp +, lamp − → 0 V</text>
+<text x="40" y="828" class="nt" text-anchor="start">Steady only (relays never blink)</text>
+<circle cx="330" cy="880" r="3.5" fill="#d62828"/>
+<text x="338" y="884" class="pl">VIN  (7–12 V)</text>
+<circle cx="330" cy="910" r="3.5" fill="#222"/>
+<text x="338" y="914" class="pl">GND</text>
+<circle cx="330" cy="950" r="3.5" fill="#555"/>
+<text x="338" y="954" class="pl">USB (program / bench)</text>
+<rect x="40" y="850" width="200" height="80" rx="6" fill="#f6eee6" stroke="#8d5524" stroke-width="1.5"/>
+<text x="140.0" y="868" class="bt" font-size="14">12 V DC PSU</text>
+<text x="140.0" y="884" class="st">Mega VIN + 4 Cytrons</text>
+<polyline points="240,880 330,880" fill="none" stroke="#d62828" stroke-width="2.5"/>
+<text x="250" y="874" class="nr" text-anchor="start">+12V</text>
+<polyline points="240,910 330,910" fill="none" stroke="#222" stroke-width="2.5"/>
+<text x="250" y="926" class="nb" text-anchor="start">0V</text>
+<text x="588" y="180" class="grp" text-anchor="end">OUTPUTS D22–D37</text>
+<circle cx="600" cy="200" r="3.5" fill="#e36414"/>
+<text x="592" y="204" class="pr">D22  UP</text>
+<circle cx="600" cy="228" r="3.5" fill="#e36414"/>
+<text x="592" y="232" class="pr">D23  DOWN</text>
+<circle cx="600" cy="256" r="3.5" fill="#d62828"/>
+<text x="592" y="260" class="pr">5V</text>
+<circle cx="600" cy="284" r="3.5" fill="#222"/>
+<text x="592" y="288" class="pr">GND</text>
+<text x="588" y="306" class="nt" text-anchor="end">A14 pump contactor · D27–D37 spare</text>
+<rect x="680" y="160" width="200" height="150" rx="6" fill="#fff4ec" stroke="#e36414" stroke-width="1.5"/>
+<text x="780.0" y="178" class="bt" font-size="14">2-ch 5 V relay module</text>
+<text x="780.0" y="194" class="st">opto, active LOW</text>
+<circle cx="680" cy="200" r="3.5" fill="#e36414"/>
+<text x="688" y="204" class="pl">IN1</text>
+<polyline points="600,200 680,200" fill="none" stroke="#e36414" stroke-width="2.2"/>
+<circle cx="680" cy="228" r="3.5" fill="#e36414"/>
+<text x="688" y="232" class="pl">IN2</text>
+<polyline points="600,228 680,228" fill="none" stroke="#e36414" stroke-width="2.2"/>
+<circle cx="680" cy="256" r="3.5" fill="#d62828"/>
+<text x="688" y="260" class="pl">VCC</text>
+<polyline points="600,256 680,256" fill="none" stroke="#d62828" stroke-width="2.2"/>
+<circle cx="680" cy="284" r="3.5" fill="#222"/>
+<text x="688" y="288" class="pl">GND</text>
+<polyline points="600,284 680,284" fill="none" stroke="#222" stroke-width="2.2"/>
+<circle cx="880" cy="200" r="3.5" fill="#b58900"/>
+<text x="872" y="204" class="pr">K1 COM</text>
+<circle cx="880" cy="228" r="3.5" fill="#b58900"/>
+<text x="872" y="232" class="pr">K1 NO</text>
+<circle cx="880" cy="256" r="3.5" fill="#b58900"/>
+<text x="872" y="260" class="pr">K2 COM</text>
+<circle cx="880" cy="284" r="3.5" fill="#b58900"/>
+<text x="872" y="288" class="pr">K2 NO</text>
+<rect x="1180" y="60" width="250" height="56" rx="6" fill="#fdecea" stroke="#d62828" stroke-width="1.5"/>
+<text x="1305.0" y="78" class="bt" font-size="14">24 V DC PSU</text>
+<text x="1305.0" y="94" class="st">valve / contactor supply</text>
+<polyline points="1220,116 1220,160 960,160 960,256" fill="none" stroke="#d62828" stroke-width="2"/>
+<polyline points="880,200 960,200" fill="none" stroke="#d62828" stroke-width="2"/>
+<circle cx="960" cy="200" r="3" fill="#d62828"/>
+<polyline points="880,256 960,256" fill="none" stroke="#d62828" stroke-width="2"/>
+<circle cx="960" cy="256" r="3" fill="#d62828"/>
+<text x="1214" y="140" class="nr" text-anchor="end">+24V → both COM</text>
+<polyline points="880,228 1020,228" fill="none" stroke="#b58900" stroke-width="2"/>
+<rect x="1020" y="218" width="250" height="20" rx="4" fill="#fffbe6" stroke="#b58900" stroke-width="1.2"/>
+<text x="1028" y="232" class="sw">UP valve solenoid (or existing K1 coil)</text>
+<polyline points="1270,228 1300,228" fill="none" stroke="#222" stroke-width="1.5"/>
+<polyline points="880,284 1020,284" fill="none" stroke="#b58900" stroke-width="2"/>
+<rect x="1020" y="274" width="250" height="20" rx="4" fill="#fffbe6" stroke="#b58900" stroke-width="1.2"/>
+<text x="1028" y="288" class="sw">DOWN valve solenoid (or existing K2 coil)</text>
+<polyline points="1270,284 1300,284" fill="none" stroke="#222" stroke-width="1.5"/>
+<polyline points="1390,116 1390,284 1300,284" fill="none" stroke="#222" stroke-width="2"/>
+<polyline points="1300,228 1390,228" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="1390" cy="228" r="3" fill="#222"/>
+<text x="1396" y="140" class="nb" text-anchor="start">0V</text>
+<text x="890" y="322" class="nt" text-anchor="start">Relay contacts: check the coil/valve current</text>
+<text x="890" y="337" class="nt" text-anchor="start">is within the relay rating (e.g. 10 A @ 30 V DC).</text>
+<text x="588" y="390" class="grp" text-anchor="end">SERIAL1 → ESP32</text>
+<circle cx="600" cy="410" r="3.5" fill="#2a9d8f"/>
+<text x="592" y="414" class="pr">D18  TX1</text>
+<circle cx="600" cy="470" r="3.5" fill="#2a9d8f"/>
+<text x="592" y="474" class="pr">D19  RX1</text>
+<circle cx="600" cy="510" r="3.5" fill="#222"/>
+<text x="592" y="514" class="pr">GND</text>
+<circle cx="600" cy="540" r="3.5" fill="#d62828"/>
+<text x="592" y="544" class="pr">5V</text>
+<rect x="940" y="362" width="190" height="208" rx="6" fill="#eef4ff" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="1035.0" y="380" class="bt" font-size="14">ESP32 DevKit</text>
+<text x="1035.0" y="396" class="st">Wi-Fi bridge</text>
+<rect x="660" y="403" width="60" height="14" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="690.0" y="399" class="nb" text-anchor="middle">1 kΩ</text>
+<polyline points="600,410 660,410" fill="none" stroke="#2a9d8f" stroke-width="2.2"/>
+<polyline points="720,410 940,410" fill="none" stroke="#2a9d8f" stroke-width="2.2"/>
+<circle cx="800" cy="410" r="3" fill="#2a9d8f"/>
+<rect x="793" y="424" width="14" height="40" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="812" y="448.0" class="nb" text-anchor="start">2 kΩ</text>
+<polyline points="800,410 800,424" fill="none" stroke="#2a9d8f" stroke-width="1.6"/>
+<polyline points="800,464 800,510" fill="none" stroke="#222" stroke-width="1.6"/>
+<circle cx="800" cy="510" r="3" fill="#222"/>
+<text x="820" y="394" class="mn" text-anchor="start">5 V → 3.3 V</text>
+<circle cx="940" cy="410" r="3.5" fill="#2a9d8f"/>
+<text x="948" y="414" class="pl">GPIO16  RX2</text>
+<circle cx="940" cy="470" r="3.5" fill="#2a9d8f"/>
+<text x="948" y="474" class="pl">GPIO17  TX2</text>
+<circle cx="940" cy="510" r="3.5" fill="#222"/>
+<text x="948" y="514" class="pl">GND</text>
+<circle cx="940" cy="540" r="3.5" fill="#d62828"/>
+<text x="948" y="544" class="pl">VIN (5V)</text>
+<polyline points="600,470 940,470" fill="none" stroke="#2a9d8f" stroke-width="2.2"/>
+<polyline points="600,510 940,510" fill="none" stroke="#222" stroke-width="2.2"/>
+<polyline points="600,540 940,540" fill="none" stroke="#d62828" stroke-width="2"/>
+<text x="1142" y="420" class="nt" text-anchor="start">Wi-Fi: PC Mobile Hotspot</text>
+<text x="1142" y="436" class="nt" text-anchor="start">app → 192.168.137.50 : 5000</text>
+<text x="1142" y="452" class="nt" text-anchor="start">PC hotspot only, retries forever</text>
+<text x="1142" y="468" class="nt" text-anchor="start">fixed IP 192.168.137.50</text>
+<text x="1142" y="492" class="nt" text-anchor="start">GPIO2 LED: solid = app connected</text>
+<text x="588" y="600" class="grp" text-anchor="end">FORK MOTORS</text>
+<circle cx="600" cy="625" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="629" class="pr">D5  PWM</text>
+<circle cx="600" cy="649" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="653" class="pr">D4  DIR</text>
+<rect x="770" y="607" width="130" height="76" rx="6" fill="#f3ecfb" stroke="#7b2cbf" stroke-width="1.5"/>
+<text x="835.0" y="621" class="bt" font-size="12">CYTRON 1</text>
+<circle cx="770" cy="625" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="629" class="pl">PWM</text>
+<circle cx="770" cy="649" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="653" class="pl">DIR</text>
+<circle cx="770" cy="673" r="3.5" fill="#222"/>
+<text x="778" y="677" class="pl">GND</text>
+<polyline points="600,625 770,625" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="600,649 770,649" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="740,673 770,673" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="740" cy="673" r="3" fill="#222"/>
+<circle cx="900" cy="629" r="3.5" fill="#333"/>
+<text x="892" y="633" class="pr">M A</text>
+<circle cx="900" cy="649" r="3.5" fill="#333"/>
+<text x="892" y="653" class="pr">M B</text>
+<circle cx="900" cy="673" r="3.5" fill="#8d5524"/>
+<text x="892" y="677" class="pr">PWR + / −</text>
+<polyline points="900,629 955,629" fill="none" stroke="#555" stroke-width="2"/>
+<polyline points="900,649 955,649" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="980" cy="639" r="25" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="980" y="644" class="bt" font-size="13">M1</text>
+<text x="1015" y="643" class="mn" text-anchor="start">F1 P1-FRONT</text>
+<polyline points="900,673 925,673" fill="none" stroke="#8d5524" stroke-width="2"/>
+<text x="929" y="677" class="nbr" text-anchor="start">12V</text>
+<circle cx="600" cy="710" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="714" class="pr">D7  PWM</text>
+<circle cx="600" cy="734" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="738" class="pr">D6  DIR</text>
+<rect x="770" y="692" width="130" height="76" rx="6" fill="#f3ecfb" stroke="#7b2cbf" stroke-width="1.5"/>
+<text x="835.0" y="706" class="bt" font-size="12">CYTRON 2</text>
+<circle cx="770" cy="710" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="714" class="pl">PWM</text>
+<circle cx="770" cy="734" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="738" class="pl">DIR</text>
+<circle cx="770" cy="758" r="3.5" fill="#222"/>
+<text x="778" y="762" class="pl">GND</text>
+<polyline points="600,710 770,710" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="600,734 770,734" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="740,758 770,758" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="740" cy="758" r="3" fill="#222"/>
+<circle cx="900" cy="714" r="3.5" fill="#333"/>
+<text x="892" y="718" class="pr">M A</text>
+<circle cx="900" cy="734" r="3.5" fill="#333"/>
+<text x="892" y="738" class="pr">M B</text>
+<circle cx="900" cy="758" r="3.5" fill="#8d5524"/>
+<text x="892" y="762" class="pr">PWR + / −</text>
+<polyline points="900,714 955,714" fill="none" stroke="#555" stroke-width="2"/>
+<polyline points="900,734 955,734" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="980" cy="724" r="25" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="980" y="729" class="bt" font-size="13">M2</text>
+<text x="1015" y="728" class="mn" text-anchor="start">F2 P1-REAR</text>
+<polyline points="900,758 925,758" fill="none" stroke="#8d5524" stroke-width="2"/>
+<text x="929" y="762" class="nbr" text-anchor="start">12V</text>
+<circle cx="600" cy="795" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="799" class="pr">D9  PWM</text>
+<circle cx="600" cy="819" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="823" class="pr">D8  DIR</text>
+<rect x="770" y="777" width="130" height="76" rx="6" fill="#f3ecfb" stroke="#7b2cbf" stroke-width="1.5"/>
+<text x="835.0" y="791" class="bt" font-size="12">CYTRON 3</text>
+<circle cx="770" cy="795" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="799" class="pl">PWM</text>
+<circle cx="770" cy="819" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="823" class="pl">DIR</text>
+<circle cx="770" cy="843" r="3.5" fill="#222"/>
+<text x="778" y="847" class="pl">GND</text>
+<polyline points="600,795 770,795" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="600,819 770,819" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="740,843 770,843" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="740" cy="843" r="3" fill="#222"/>
+<circle cx="900" cy="799" r="3.5" fill="#333"/>
+<text x="892" y="803" class="pr">M A</text>
+<circle cx="900" cy="819" r="3.5" fill="#333"/>
+<text x="892" y="823" class="pr">M B</text>
+<circle cx="900" cy="843" r="3.5" fill="#8d5524"/>
+<text x="892" y="847" class="pr">PWR + / −</text>
+<polyline points="900,799 955,799" fill="none" stroke="#555" stroke-width="2"/>
+<polyline points="900,819 955,819" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="980" cy="809" r="25" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="980" y="814" class="bt" font-size="13">M3</text>
+<text x="1015" y="813" class="mn" text-anchor="start">F3 P2-FRONT</text>
+<polyline points="900,843 925,843" fill="none" stroke="#8d5524" stroke-width="2"/>
+<text x="929" y="847" class="nbr" text-anchor="start">12V</text>
+<circle cx="600" cy="880" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="884" class="pr">D11  PWM</text>
+<circle cx="600" cy="904" r="3.5" fill="#7b2cbf"/>
+<text x="592" y="908" class="pr">D10  DIR</text>
+<rect x="770" y="862" width="130" height="76" rx="6" fill="#f3ecfb" stroke="#7b2cbf" stroke-width="1.5"/>
+<text x="835.0" y="876" class="bt" font-size="12">CYTRON 4</text>
+<circle cx="770" cy="880" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="884" class="pl">PWM</text>
+<circle cx="770" cy="904" r="3.5" fill="#7b2cbf"/>
+<text x="778" y="908" class="pl">DIR</text>
+<circle cx="770" cy="928" r="3.5" fill="#222"/>
+<text x="778" y="932" class="pl">GND</text>
+<polyline points="600,880 770,880" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="600,904 770,904" fill="none" stroke="#7b2cbf" stroke-width="2"/>
+<polyline points="740,928 770,928" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="740" cy="928" r="3" fill="#222"/>
+<circle cx="900" cy="884" r="3.5" fill="#333"/>
+<text x="892" y="888" class="pr">M A</text>
+<circle cx="900" cy="904" r="3.5" fill="#333"/>
+<text x="892" y="908" class="pr">M B</text>
+<circle cx="900" cy="928" r="3.5" fill="#8d5524"/>
+<text x="892" y="932" class="pr">PWR + / −</text>
+<polyline points="900,884 955,884" fill="none" stroke="#555" stroke-width="2"/>
+<polyline points="900,904 955,904" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="980" cy="894" r="25" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="980" y="899" class="bt" font-size="13">M4</text>
+<text x="1015" y="898" class="mn" text-anchor="start">F4 P2-REAR</text>
+<polyline points="900,928 925,928" fill="none" stroke="#8d5524" stroke-width="2"/>
+<text x="929" y="932" class="nbr" text-anchor="start">12V</text>
+<circle cx="600" cy="960" r="3.5" fill="#222"/>
+<text x="592" y="964" class="pr">GND</text>
+<polyline points="600,960 740,960 740,673" fill="none" stroke="#222" stroke-width="2.5"/>
+<text x="746" y="978" class="nb" text-anchor="start">common GND: Mega + all Cytron logic GND</text>
+<line x1="30" y1="1025" x2="60" y2="1025" stroke="#d62828" stroke-width="3"/>
+<text x="68" y="1029" class="nt">+24 V / +12 V / 5 V</text>
+<line x1="225.1" y1="1025" x2="255.1" y2="1025" stroke="#222" stroke-width="3"/>
+<text x="263.1" y="1029" class="nt">0 V / GND</text>
+<line x1="351.2" y1="1025" x2="381.2" y2="1025" stroke="#1f6feb" stroke-width="3"/>
+<text x="389.2" y="1029" class="nt">switch → input</text>
+<line x1="511.8" y1="1025" x2="541.8" y2="1025" stroke="#e36414" stroke-width="3"/>
+<text x="549.8" y="1029" class="nt">output → relay</text>
+<line x1="672.4000000000001" y1="1025" x2="702.4000000000001" y2="1025" stroke="#b58900" stroke-width="3"/>
+<text x="710.4000000000001" y="1029" class="nt">relay contact</text>
+<line x1="826.1000000000001" y1="1025" x2="856.1000000000001" y2="1025" stroke="#2a9d8f" stroke-width="3"/>
+<text x="864.1000000000001" y="1029" class="nt">serial to ESP32</text>
+<line x1="993.6000000000001" y1="1025" x2="1023.6000000000001" y2="1025" stroke="#7b2cbf" stroke-width="3"/>
+<text x="1031.6000000000001" y="1029" class="nt">PWM / DIR</text>
+<line x1="1119.7" y1="1025" x2="1149.7" y2="1025" stroke="#8d5524" stroke-width="3"/>
+<text x="1157.7" y="1029" class="nt">motor supply</text>
+<text x="30" y="1049" class="nt" text-anchor="start">Crossing wires without a dot are not connected.</text>
+</svg></div>
+<div class="grid"><section><h3>Mega inputs D38–D53 — limit switches (switch between pin and GND)</h3><table><thead><tr><th>Pin</th><th>Connect to</th><th>Notes</th></tr></thead><tbody><tr><td>D51 / D52</td><td>F1 Post-1 FRONT fork: FRONT LS / BACK LS</td><td>FRONT = closed in pallet, BACK = open / home</td></tr><tr><td>D50 / D53</td><td>F2 Post-1 REAR fork: FRONT LS / BACK LS</td><td></td></tr><tr><td>D46 / D45</td><td>F3 Post-2 FRONT fork: FRONT LS / BACK LS</td><td></td></tr><tr><td>D47 / D44</td><td>F4 Post-2 REAR fork: FRONT LS / BACK LS</td><td></td></tr><tr><td>D42</td><td>S1 Lift TOP limit switch</td><td>NO</td></tr><tr><td>D43</td><td>S2 Lift BOTTOM limit switch</td><td>NO</td></tr><tr><td>D38–D41, D48, D49</td><td>spare</td><td>Master FWD/BACK or E-stop can be assigned here in the app</td></tr><tr><td>GND</td><td>Other side of every switch</td><td>Internal pull-ups are on; no resistors needed</td></tr></tbody></table></section><section><h3>Mega outputs D22–D37 → 2-channel 5 V relay module</h3><table><thead><tr><th>Mega</th><th>Relay module</th><th>Contacts</th></tr></thead><tbody><tr><td>D22</td><td>IN1 (lift UP)</td><td>K1 COM ← +24 V, K1 NO → UP valve / K1 coil</td></tr><tr><td>D23</td><td>IN2 (lift DOWN)</td><td>K2 COM ← +24 V, K2 NO → DOWN valve / K2 coil</td></tr><tr><td>5V / GND</td><td>VCC / GND</td><td>Valve / coil other end → 24 V PSU 0 V</td></tr><tr><td>D24 / D25 / D26</td><td>lamp relays IN1 / IN2 / IN3</td><td>RED stop/fault · GREEN ready · BLUE operating (COM ← +24 V, NO → lamp)</td></tr><tr><td>A14</td><td>pump contactor relay</td><td>ON while lifting UP when 'Pump output' = 1 or 2</td></tr><tr><td>D27 – D37</td><td>spare outputs</td><td></td></tr></tbody></table></section><section><h3>Mega Serial1 ↔ ESP32 (250000 baud)</h3><table><thead><tr><th>Mega</th><th>Between</th><th>ESP32 DevKit</th></tr></thead><tbody><tr><td>D18 TX1</td><td>1 kΩ series, then 2 kΩ to GND (5 V → 3.3 V) — or a logic-level converter module</td><td>GPIO16 (RX2)</td></tr><tr><td>D19 RX1</td><td>direct</td><td>GPIO17 (TX2)</td></tr><tr><td>GND</td><td>direct</td><td>GND</td></tr><tr><td>5V</td><td>direct</td><td>VIN / 5V (or power the ESP32 from USB)</td></tr></tbody></table></section><section><h3>Mega → Cytron drivers → fork motors</h3><table><thead><tr><th>Fork / motor</th><th>Mega PWM</th><th>Mega DIR</th><th>Cytron GND</th><th>Cytron power</th></tr></thead><tbody><tr><td>F1 P1-FRONT (motor 1)</td><td>D5</td><td>D4</td><td>Mega GND</td><td>12 V PSU + / −</td></tr><tr><td>F2 P1-REAR (motor 2)</td><td>D7</td><td>D6</td><td>Mega GND</td><td>12 V PSU + / −</td></tr><tr><td>F3 P2-FRONT (motor 3)</td><td>D9</td><td>D8</td><td>Mega GND</td><td>12 V PSU + / −</td></tr><tr><td>F4 P2-REAR (motor 4)</td><td>D11</td><td>D10</td><td>Mega GND</td><td>12 V PSU + / −</td></tr></tbody></table></section><section><h3>Power and ground</h3><table><thead><tr><th>Supply</th><th>Feeds</th><th>Notes</th></tr></thead><tbody><tr><td>12 V DC PSU</td><td>Mega VIN, Cytron PWR + / − (×4)</td><td>Size for 4 motors at stall current</td></tr><tr><td>24 V DC PSU</td><td>Relay COM → hydraulic valves / existing relay coils</td><td>Keep 24 V wiring away from the Mega</td></tr><tr><td>Mega 5V</td><td>Relay module VCC, ESP32 VIN</td><td>Mega 5 V regulator: ≤ 500 mA total; ESP32 can use its own USB supply</td></tr><tr><td>Common GND</td><td>Mega, ESP32, relay module, all Cytron logic GND, 12 V PSU −</td><td>Required for serial + PWM/DIR</td></tr></tbody></table></section></div>
+<div class="notes"><h3>Before power-up</h3><ul>
+<li><b>Never connect 24 V to a Mega pin.</b> Limit switches are wired as plain contacts between the pin and GND. If a switch is a 24 V sensor (PNP/NPN) or the cable is long and noisy, put a 24 V→5 V opto-input board between them.</li>
+<li><b>NC switches</b> are assumed: closed = healthy, open or broken wire = tripped. If yours are NO, set <i>hydnc</i> / <i>forknc</i> = 0 in the app.</li>
+<li>The ESP32 is 3.3 V: the <b>1 kΩ / 2 kΩ divider on Mega TX1 → GPIO16 is required</b>. GPIO17 → Mega RX1 needs nothing.</li>
+<li>Relay boards are usually <b>active-LOW</b> (input LOW = relay ON). If yours is active-HIGH, set <code>RELAY_ACTIVE_LOW 0</code> in lifter_mega.ino.</li>
+<li><b>Lamps:</b> RED = E-stop / fault / limit bypass ON (cleared by RESET or the next command) · GREEN = ready, nothing moving · BLUE = lift or forks moving · all three ON for 1 s at power-up = lamp test.</li>
+<li>No physical E-stop is fitted. A mushroom E-stop that directly cuts the 24 V valve supply and the 12 V motor supply is strongly recommended.</li>
+<li>Mega LED (D13): slow blink = waiting for the app, solid = app connected, fast blink = E-stop latched.</li>
+</ul></div>
+</body></html>

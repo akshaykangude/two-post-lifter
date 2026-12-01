@@ -1,0 +1,110 @@
+{
+  "controller": {
+    "f": [
+      {
+        "mmrev": 5.0,
+        "cpr": 600.0,
+        "max": 500.0,
+        "spd": 200,
+        "slow": 70,
+        "dinv": 1,
+        "einv": 0,
+        "mms": 13.4
+      },
+      {
+        "mmrev": 5.0,
+        "cpr": 600.0,
+        "max": 500.0,
+        "spd": 200,
+        "slow": 70,
+        "dinv": 1,
+        "einv": 0,
+        "mms": 16.11
+      },
+      {
+        "mmrev": 5.0,
+        "cpr": 600.0,
+        "max": 500.0,
+        "spd": 200,
+        "slow": 70,
+        "dinv": 1,
+        "einv": 0,
+        "mms": 10.74
+      },
+      {
+        "mmrev": 5.0,
+        "cpr": 600.0,
+        "max": 500.0,
+        "spd": 200,
+        "slow": 70,
+        "dinv": 1,
+        "einv": 0,
+        "mms": 10.0
+      }
+    ],
+    "homespd": 120,
+    "hydnc": 0,
+    "forknc": 0,
+    "estopnc": 1,
+    "estopuse": 0,
+    "hydto": 60,
+    "pump": 0,
+    "msel": 0,
+    "pin": {
+      "top": 42,
+      "bot": 43,
+      "mf": 255,
+      "mb": 255,
+      "estop": 255,
+      "f1f": 51,
+      "f1b": 52,
+      "f2f": 50,
+      "f2b": 53,
+      "f3f": 46,
+      "f3b": 45,
+      "f4f": 47,
+      "f4b": 44,
+      "up": 22,
+      "dn": 24,
+      "up2": 255,
+      "dn2": 255,
+      "pump": 68,
+      "ready": 255,
+      "lr": 23,
+      "lg": 25,
+      "lb": 26,
+      "p1": 5,
+      "d1": 4,
+      "p2": 7,
+      "d2": 6,
+      "p3": 9,
+      "d3": 8,
+      "p4": 11,
+      "d4": 10
+    }
+  },
+  "app": {
+    "host": "192.168.137.50",
+    "port": 5000,
+    "stroke_s": 30.0,
+    "geo": {
+      "post_gap": 2700.0,
+      "post_w": 250.0,
+      "post_h": 2400.0,
+      "lift_h": 1500.0,
+      "fork_min_h": 60.0,
+      "car_h": 450.0,
+      "car_d": 150.0,
+      "fork_closed": 500.0,
+      "fork_open": 1000.0,
+      "fork_w": 120.0,
+      "fork_t": 45.0,
+      "fork_spacing": 600.0,
+      "pal_l": 1200.0,
+      "pal_w": 1000.0,
+      "pal_h": 144.0
+    },
+    "pins_locked": true,
+    "auto_connect": true
+  }
+}
